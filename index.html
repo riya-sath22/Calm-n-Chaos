@@ -14,7 +14,7 @@
       document.getElementById("lock-style").remove();
     } else {
       document.addEventListener("DOMContentLoaded", () => {
-        document.body.innerHTML = "<div style='margin:0;background:#110e10;color:#d6b888;display:flex;flex-direction:column;align-items:center;justify-content:center;height:100vh;font-family:Georgia,serif;text-align:center;padding:20px;'><h2>Access Locked</h2><p style='color:#9c8f7d;margin-top:8px;font-size:0.9rem;'>You need the secret passcode to open this story.</p></div>";
+        document.body.innerHTML = "<div style='margin:0;background:#1b120e;color:#e8c78a;display:flex;flex-direction:column;align-items:center;justify-content:center;height:100vh;font-family:Georgia,serif;text-align:center;padding:20px;'><h2>Access Locked</h2><p style='color:#bda893;margin-top:8px;font-size:0.9rem;'>You need the secret passcode to open this story.</p></div>";
         document.getElementById("lock-style").remove();
       });
     }
@@ -22,16 +22,16 @@
 
   <style>
     :root {
-      --bg-wood: #0e0b0a;
-      --paper-dark: #1d1917;
-      --paper-border: #38302a;
-      --ink: #e8dfd1;
-      --ink-muted: #a69987;
-      --gold: #d6b26f;
-      --gold-dim: rgba(214, 178, 111, 0.25);
-      --calm: #7aa2d4;
-      --chaos: #d47a7a;
-      --rose: #9f4a54;
+      --wood-dark: #1d140f;
+      --wood-mid: #2f2018;
+      --parchment: #f4ebd8;
+      --parchment-edge: #e3d3b6;
+      --ink: #2b211a;
+      --ink-soft: #5c4a3c;
+      --gold: #c99a4e;
+      --gold-bright: #f2cf88;
+      --espresso: #1a120e;
+      --rose: #9e4750;
     }
 
     * { box-sizing: border-box; margin: 0; padding: 0; -webkit-tap-highlight-color: transparent; }
@@ -40,73 +40,88 @@
       font-family: 'Plus Jakarta Sans', sans-serif;
       color: var(--ink);
       min-height: 100dvh;
-      background: radial-gradient(circle at 50% 25%, #241b17 0%, #120e0d 55%, #090707 100%);
+      /* Warm Pinterest Dark-Wood Desk + Amber Lamp Glow */
+      background:
+        radial-gradient(circle at 82% 18%, rgba(255, 198, 112, 0.28) 0%, rgba(168, 108, 48, 0.12) 28%, transparent 55%),
+        radial-gradient(circle at 18% 82%, rgba(145, 74, 58, 0.16) 0%, transparent 45%),
+        repeating-linear-gradient(92deg, rgba(255,255,255,0.015) 0px, rgba(255,255,255,0.015) 2px, transparent 2px, transparent 14px),
+        linear-gradient(145deg, #2d1f17 0%, #1b120d 55%, #120c09 100%);
       display: flex;
       flex-direction: column;
       align-items: center;
       justify-content: center;
       overflow: hidden;
       position: relative;
+      transition: background 0.8s ease;
     }
 
-    /* Ambient Candlelight Dust */
-    .ambient-glow {
+    body.party-mode {
+      overflow-y: auto;
+      background:
+        radial-gradient(circle at 50% 0%, rgba(255, 206, 120, 0.26) 0%, transparent 55%),
+        radial-gradient(circle at 15% 40%, rgba(196, 92, 109, 0.18) 0%, transparent 45%),
+        radial-gradient(circle at 85% 60%, rgba(114, 152, 214, 0.16) 0%, transparent 45%),
+        linear-gradient(160deg, #261816 0%, #160f11 60%, #0e090a 100%);
+    }
+
+    /* Decorative Desk Elements (Pinterest Dark Aesthetic) */
+    .desk-lamp-glow {
       position: fixed;
+      top: -80px; right: -60px;
       width: 340px; height: 340px;
       border-radius: 50%;
-      background: radial-gradient(circle, rgba(214, 178, 111, 0.14) 0%, transparent 70%);
+      background: radial-gradient(circle, rgba(255, 210, 130, 0.25) 0%, transparent 70%);
       pointer-events: none;
       z-index: 0;
-      top: -60px; left: 50%; transform: translateX(-50%);
-      animation: breathe 6s ease-in-out infinite alternate;
+      animation: lampPulse 5s ease-in-out infinite alternate;
     }
-    @keyframes breathe {
-      from { opacity: 0.55; transform: translateX(-50%) scale(0.95); }
-      to { opacity: 1; transform: translateX(-50%) scale(1.1); }
+    @keyframes lampPulse {
+      from { opacity: 0.7; transform: scale(0.96); }
+      to { opacity: 1; transform: scale(1.06); }
     }
 
-    /* Confetti Overlay */
     #confetti-canvas {
       position: fixed;
       inset: 0;
       width: 100vw; height: 100dvh;
       pointer-events: none;
-      z-index: 300;
+      z-index: 400;
     }
 
     /* Top Bar */
     .top-bar {
       position: fixed;
       top: 0; left: 0; right: 0;
-      padding: 12px 16px;
+      padding: 12px 18px;
       display: flex;
       justify-content: space-between;
       align-items: center;
-      z-index: 100;
-      background: linear-gradient(180deg, rgba(14,11,10,0.92), transparent);
+      z-index: 120;
+      background: linear-gradient(180deg, rgba(18,12,9,0.88), transparent);
     }
     .top-title {
       font-family: 'Cormorant Garamond', serif;
-      font-size: 0.95rem;
-      letter-spacing: 1px;
-      color: var(--gold);
+      font-size: 1rem;
+      letter-spacing: 0.8px;
+      color: var(--gold-bright);
     }
     .ost-btn {
-      background: rgba(214, 178, 111, 0.12);
-      border: 1px solid var(--gold-dim);
-      color: var(--ink);
-      padding: 6px 12px;
+      background: rgba(242, 207, 136, 0.14);
+      border: 1px solid rgba(242, 207, 136, 0.45);
+      color: #f8e8c6;
+      padding: 6px 14px;
       border-radius: 20px;
-      font-size: 0.72rem;
+      font-size: 0.74rem;
       cursor: pointer;
+      backdrop-filter: blur(6px);
     }
 
-    /* Main Book Stage */
+    /* Stage */
     .stage-wrap {
       width: 100%;
-      max-width: 820px;
+      max-width: 880px;
       height: 100dvh;
-      padding: 58px 16px 20px;
+      padding: 58px 18px 20px;
       display: flex;
       flex-direction: column;
       justify-content: space-between;
@@ -115,15 +130,18 @@
       z-index: 10;
     }
 
-    /* Book Spread Container */
+    /* Book Spread — Vintage Warm Cream Parchment */
     .book {
       width: 100%;
       flex: 1;
-      max-height: 540px;
-      background: var(--paper-dark);
-      border: 1px solid var(--paper-border);
-      border-radius: 8px 16px 16px 8px;
-      box-shadow: 0 24px 70px rgba(0,0,0,0.85), inset 0 0 40px rgba(0,0,0,0.5);
+      max-height: 550px;
+      background: var(--parchment);
+      border: 10px solid #3c291e;
+      border-radius: 10px 16px 16px 10px;
+      box-shadow:
+        0 28px 65px rgba(0, 0, 0, 0.75),
+        0 0 0 1px rgba(201, 154, 78, 0.35),
+        inset 0 0 45px rgba(133, 99, 60, 0.25);
       display: none;
       overflow: hidden;
       position: relative;
@@ -131,260 +149,371 @@
     }
     .book.active { display: flex; flex-direction: row; }
 
+    /* Book Spine Crease */
+    .book::before {
+      content: "";
+      position: absolute;
+      top: 0; bottom: 0; left: 50%;
+      width: 36px;
+      transform: translateX(-50%);
+      background: linear-gradient(90deg, transparent, rgba(56,37,23,0.18) 48%, rgba(35,22,13,0.28) 50%, rgba(56,37,23,0.16) 52%, transparent);
+      pointer-events: none;
+      z-index: 5;
+    }
+
+    /* Closing Animation */
+    .book.closing-anim {
+      animation: closeBook 0.9s forwards cubic-bezier(0.55, 0.05, 0.68, 0.19);
+    }
+    @keyframes closeBook {
+      0% { transform: scale(1) rotateY(0deg); opacity: 1; }
+      60% { transform: scale(0.92) rotateY(12deg); opacity: 0.9; }
+      100% { transform: scale(0.8) translateY(30px); opacity: 0; }
+    }
+
     @keyframes pageReveal {
-      from { opacity: 0; transform: translateY(10px) scale(0.98); }
+      from { opacity: 0; transform: translateY(10px) scale(0.985); }
       to { opacity: 1; transform: translateY(0) scale(1); }
     }
 
-    /* Cover Spread */
+    /* Front Cover */
     .book.cover-mode {
       flex-direction: column;
       justify-content: center;
       align-items: center;
       text-align: center;
-      padding: 36px 24px;
+      padding: 36px 26px;
       max-width: 440px;
       margin: auto;
-      background: linear-gradient(155deg, #211b19, #130f0e);
-      border: 1px solid rgba(214, 178, 111, 0.45);
-      box-shadow: -8px 0 0 #0d0908, 0 28px 65px rgba(0,0,0,0.9);
+      border: 2px solid var(--gold);
+      background:
+        radial-gradient(circle at 50% 25%, rgba(201,154,78,0.16), transparent 60%),
+        linear-gradient(155deg, #322119 0%, #1c130f 100%);
+      box-shadow: -10px 0 0 #140d0a, 0 30px 70px rgba(0,0,0,0.85);
+      color: #f4ead8;
     }
+    .book.cover-mode::before { display: none; }
     .cover-kicker {
       font-size: 0.72rem;
-      letter-spacing: 3px;
+      letter-spacing: 3.5px;
       text-transform: uppercase;
-      color: var(--gold);
+      color: var(--gold-bright);
       margin-bottom: 12px;
     }
     .cover-title {
       font-family: 'Playfair Display', serif;
-      font-size: 2.2rem;
+      font-size: 2.3rem;
       line-height: 1.18;
-      color: #f4ece0;
+      color: #fbf3e4;
     }
     .cover-sub {
       font-family: 'Cormorant Garamond', serif;
       font-style: italic;
-      font-size: 1.18rem;
-      color: var(--ink-muted);
-      margin: 12px 0 22px;
+      font-size: 1.2rem;
+      color: #d6c3a8;
+      margin: 12px 0 24px;
     }
     .match-area {
-      background: rgba(0,0,0,0.28);
-      border: 1px dashed var(--gold-dim);
+      background: rgba(255,255,255,0.05);
+      border: 1px dashed rgba(242, 207, 136, 0.5);
       border-radius: 14px;
-      padding: 18px 24px;
+      padding: 18px 26px;
       margin-bottom: 20px;
       cursor: pointer;
     }
-    #cover-candle { font-size: 3rem; display: block; margin-bottom: 6px; transition: 0.4s; }
-    .match-hint { font-size: 0.78rem; color: var(--gold); }
+    #cover-candle { font-size: 3rem; display: block; margin-bottom: 6px; transition: 0.35s; }
+    .match-hint { font-size: 0.8rem; color: var(--gold-bright); }
 
-    /* Two-Page Desktop / Stacked Mobile */
+    /* Inner Two-Page Spread */
     .page-left, .page-right {
       flex: 1;
-      padding: 26px 24px;
+      padding: 28px 28px;
       display: flex;
       flex-direction: column;
       overflow-y: auto;
+      position: relative;
+      background:
+        radial-gradient(circle at 20% 20%, rgba(255,255,255,0.38), transparent 60%),
+        var(--parchment);
     }
     .page-left {
-      border-right: 1px solid var(--paper-border);
-      background: linear-gradient(90deg, rgba(0,0,0,0.18) 0%, transparent 10%, rgba(0,0,0,0.22) 100%);
       justify-content: center;
       align-items: center;
       text-align: center;
+      border-right: 1px solid rgba(110, 82, 54, 0.16);
     }
     .page-right {
-      background: linear-gradient(90deg, rgba(0,0,0,0.25) 0%, transparent 8%);
       justify-content: flex-start;
     }
 
     .chap-num {
       font-size: 0.68rem;
-      letter-spacing: 2.5px;
+      letter-spacing: 2.8px;
       text-transform: uppercase;
-      color: var(--gold);
+      color: #8f6331;
       font-weight: 700;
     }
     .chap-title {
       font-family: 'Playfair Display', serif;
-      font-size: 1.48rem;
-      color: #f3eadc;
+      font-size: 1.55rem;
+      color: #241913;
       margin: 4px 0;
     }
     .chap-year {
       font-family: 'Cormorant Garamond', serif;
       font-style: italic;
-      font-size: 0.96rem;
-      color: var(--ink-muted);
+      font-size: 0.98rem;
+      color: var(--ink-soft);
       margin-bottom: 14px;
+      padding-bottom: 10px;
+      border-bottom: 1px solid rgba(143, 99, 49, 0.28);
     }
     .story-text {
       font-family: 'Cormorant Garamond', serif;
-      font-size: 1.15rem;
-      line-height: 1.65;
+      font-size: 1.18rem;
+      line-height: 1.66;
       color: var(--ink);
     }
     .story-text::first-letter {
       font-family: 'Playfair Display', serif;
       float: left;
-      font-size: 2.8rem;
+      font-size: 2.9rem;
       line-height: 0.85;
       padding-right: 8px;
       padding-top: 3px;
-      color: var(--gold);
+      color: #8f5c28;
       font-weight: 700;
     }
-    .story-text-plain {
-      font-family: 'Cormorant Garamond', serif;
-      font-size: 1.08rem;
-      line-height: 1.62;
-      color: var(--ink);
-      margin-top: 8px;
-    }
 
-    /* Mini-Game Box */
-    .game-card {
+    /* Polaroid Taped Interactive Card (No "MINI-GAME" label) */
+    .polaroid-card {
       width: 100%;
-      max-width: 290px;
-      background: rgba(12, 10, 9, 0.68);
-      border: 1px solid var(--gold-dim);
-      border-radius: 14px;
-      padding: 16px;
+      max-width: 280px;
+      background: #fffaf0;
+      border: 1px solid rgba(130, 102, 72, 0.28);
+      border-radius: 6px;
+      padding: 16px 14px 18px;
+      box-shadow: 0 10px 26px rgba(42, 26, 14, 0.22);
+      transform: rotate(-1.5deg);
+      position: relative;
       text-align: center;
     }
-    .game-label {
-      font-size: 0.66rem;
-      letter-spacing: 2px;
-      text-transform: uppercase;
-      color: var(--gold);
+    .polaroid-card::before {
+      content: "";
+      position: absolute;
+      top: -10px; left: 50%; transform: translateX(-50%) rotate(2deg);
+      width: 68px; height: 20px;
+      background: rgba(214, 189, 146, 0.65);
+      border: 1px solid rgba(160, 130, 90, 0.25);
+      box-shadow: 0 2px 4px rgba(0,0,0,0.08);
+    }
+    .card-heading {
+      font-family: 'Caveat', cursive;
+      font-size: 1.35rem;
+      color: #4f3524;
+      margin-bottom: 4px;
+    }
+    .card-hint {
+      font-size: 0.74rem;
+      color: #7c6653;
       margin-bottom: 6px;
     }
-    .game-btn {
-      background: rgba(214, 178, 111, 0.16);
-      border: 1px solid var(--gold);
-      color: var(--gold);
+    .action-btn {
+      background: #3a261a;
+      border: 1px solid #c99a4e;
+      color: #f8e9ca;
       padding: 8px 16px;
       border-radius: 20px;
-      font-size: 0.78rem;
+      font-size: 0.76rem;
       font-weight: 600;
       cursor: pointer;
       margin-top: 8px;
     }
-    .game-btn:active { transform: scale(0.95); }
-    .game-status {
+    .action-btn:active { transform: scale(0.95); }
+    .card-status {
       font-family: 'Caveat', cursive;
       font-size: 1.25rem;
-      color: #f4d89e;
+      color: #8f4730;
       margin-top: 10px;
-      min-height: 24px;
+      min-height: 22px;
     }
 
-    /* Specific Game Widgets */
+    /* Interactive Widgets */
     #thief-arena {
-      width: 100%; height: 130px;
-      background: #141110;
-      border-radius: 10px;
+      width: 100%; height: 122px;
+      background: #2b211b;
+      border-radius: 8px;
       position: relative;
       overflow: hidden;
-      border: 1px solid #302823;
-      margin-top: 8px;
+      margin-top: 6px;
     }
-    #snack-drop { position: absolute; font-size: 1.6rem; top: -30px; left: 45%; transition: top 0.3s linear; }
-    #thief-hand { position: absolute; bottom: 8px; left: 45%; font-size: 1.8rem; transition: left 0.12s; }
+    #snack-drop { position: absolute; font-size: 1.5rem; top: -30px; left: 45%; transition: top 0.3s linear; }
+    #thief-hand { position: absolute; bottom: 8px; left: 45%; font-size: 1.7rem; transition: left 0.12s; }
 
-    .sort-btns { display: flex; gap: 6px; justify-content: center; flex-wrap: wrap; margin-top: 8px; }
-    .sort-box-row { display: flex; gap: 8px; margin-top: 10px; }
+    .sort-box-row { display: flex; gap: 8px; margin-top: 8px; }
     .sort-box {
-      flex: 1; padding: 10px 6px; border-radius: 10px; font-size: 0.72rem;
-      border: 1px dashed var(--gold-dim); cursor: pointer; background: #171312;
+      flex: 1; padding: 10px 6px; border-radius: 8px; font-size: 0.74rem;
+      border: 1px dashed #9b7a52; cursor: pointer; background: #f5ebd8; color: #3a281c;
     }
 
     .balance-track {
-      width: 100%; height: 8px; background: #2c2521; border-radius: 6px;
-      position: relative; margin: 18px 0 10px;
+      width: 100%; height: 8px; background: #dfd1b8; border-radius: 6px;
+      position: relative; margin: 16px 0 8px;
     }
     .balance-needle {
-      width: 14px; height: 22px; background: var(--gold); border-radius: 4px;
+      width: 14px; height: 22px; background: #8f5c28; border-radius: 4px;
       position: absolute; top: -7px; left: 15%; transition: left 0.1s;
     }
 
-    .spark-grid { display: grid; grid-template-columns: repeat(2, 1fr); gap: 8px; margin-top: 8px; }
+    .spark-grid { display: grid; grid-template-columns: repeat(2, 1fr); gap: 8px; margin-top: 6px; }
     .spark-tile {
-      padding: 12px 6px; border-radius: 10px; background: #161312;
-      border: 1px solid #38302a; cursor: pointer; font-size: 0.78rem; color: var(--ink-muted);
+      padding: 10px 6px; border-radius: 8px; background: #efe4cf;
+      border: 1px solid #cbb695; cursor: pointer; font-size: 0.76rem; color: #5c4939;
     }
     .spark-tile.lit {
-      background: rgba(214, 178, 111, 0.18); border-color: var(--gold); color: #f6e7c9;
+      background: #3a271c; border-color: var(--gold); color: #fce9c2;
     }
 
-    .node-row { display: flex; justify-content: space-between; align-items: center; margin: 14px 0 6px; }
+    .node-row { display: flex; justify-content: space-between; align-items: center; margin: 12px 0 6px; }
     .year-node {
       width: 48px; height: 48px; border-radius: 50%;
-      border: 1px solid var(--ink-muted); background: #141110; color: var(--ink);
-      font-size: 0.72rem; font-weight: 600; cursor: pointer;
+      border: 1px solid #8c6b47; background: #f4ead6; color: #3b281c;
+      font-size: 0.72rem; font-weight: 700; cursor: pointer;
     }
-    .year-node.connected { border-color: var(--gold); background: rgba(214, 178, 111, 0.25); color: #fff; }
+    .year-node.connected { border-color: var(--gold); background: #3a271c; color: #f8e5be; }
 
-    #scratch-pad { border-radius: 10px; touch-action: none; cursor: crosshair; margin-top: 8px; }
+    #scratch-pad { border-radius: 8px; touch-action: none; cursor: crosshair; }
 
     /* Bottom Navigation */
     .nav-bar {
       width: 100%;
-      max-width: 820px;
+      max-width: 880px;
       display: flex;
       justify-content: space-between;
       align-items: center;
-      margin-top: 12px;
+      margin-top: 14px;
       gap: 10px;
     }
     .nav-btn {
-      background: rgba(29, 25, 23, 0.9);
-      border: 1px solid var(--gold-dim);
-      color: var(--ink);
-      padding: 10px 20px;
+      background: rgba(38, 26, 20, 0.9);
+      border: 1px solid rgba(242, 207, 136, 0.4);
+      color: #f4ead8;
+      padding: 10px 22px;
       border-radius: 25px;
-      font-size: 0.82rem;
+      font-size: 0.84rem;
       font-weight: 600;
       cursor: pointer;
+      backdrop-filter: blur(6px);
     }
     .nav-btn.primary {
-      background: var(--gold);
-      color: #14100d;
-      border-color: var(--gold);
+      background: linear-gradient(135deg, #e7c076, #c69546);
+      color: #1f150e;
+      border-color: #f4d89c;
     }
     .page-indicator {
       font-family: 'Cormorant Garamond', serif;
-      font-size: 0.95rem;
-      color: var(--ink-muted);
+      font-size: 1rem;
+      color: #e6d4b8;
     }
 
-    /* Final Candle */
+    /* ============ BIRTHDAY PARTY FINALE SCREEN (Book Closed) ============ */
+    #birthday-screen {
+      display: none;
+      width: 100%;
+      max-width: 780px;
+      margin: 68px auto 40px;
+      padding: 0 18px 40px;
+      position: relative;
+      z-index: 20;
+      text-align: center;
+      animation: fadeUp 0.9s ease;
+    }
+    #birthday-screen.active { display: block; }
+    @keyframes fadeUp {
+      from { opacity: 0; transform: translateY(24px); }
+      to { opacity: 1; transform: translateY(0); }
+    }
+
+    .bunting {
+      font-size: 1.8rem;
+      letter-spacing: 6px;
+      margin-bottom: 10px;
+      animation: sway 3s ease-in-out infinite alternate;
+    }
+    @keyframes sway { from { transform: rotate(-1.5deg); } to { transform: rotate(1.5deg); } }
+
+    .balloons-row {
+      display: flex;
+      justify-content: space-around;
+      font-size: 2.3rem;
+      margin-bottom: 8px;
+      animation: floatY 3.5s ease-in-out infinite alternate;
+    }
+    @keyframes floatY { from { transform: translateY(0); } to { transform: translateY(-10px); } }
+
+    .bday-hero-title {
+      font-family: 'Playfair Display', serif;
+      font-size: clamp(2rem, 6vw, 3.1rem);
+      color: #fce8c0;
+      text-shadow: 0 4px 24px rgba(242, 207, 136, 0.35);
+      margin-bottom: 6px;
+    }
+    .bday-sub {
+      font-family: 'Caveat', cursive;
+      font-size: 1.55rem;
+      color: #e8b88a;
+      margin-bottom: 22px;
+    }
+
+    .bday-letter-card {
+      background: rgba(246, 236, 217, 0.97);
+      color: #2c2017;
+      border-radius: 16px;
+      border: 2px solid var(--gold);
+      box-shadow: 0 25px 65px rgba(0, 0, 0, 0.65);
+      padding: 30px 26px;
+      text-align: left;
+      position: relative;
+    }
+    .bday-letter-card p {
+      font-family: 'Cormorant Garamond', serif;
+      font-size: 1.2rem;
+      line-height: 1.72;
+      margin-bottom: 14px;
+    }
+    .bday-letter-card p:last-child { margin-bottom: 0; }
+
+    .wish-box {
+      margin-top: 22px;
+      background: rgba(34, 23, 18, 0.85);
+      border: 1px solid rgba(242, 207, 136, 0.45);
+      border-radius: 16px;
+      padding: 20px;
+      color: #f4ead8;
+    }
     #final-flame { font-size: 3.4rem; cursor: pointer; display: inline-block; animation: flicker 0.45s infinite alternate; }
     @keyframes flicker { from { transform: scale(1) rotate(-2deg); } to { transform: scale(1.08) rotate(2deg); } }
-
     .capsule-input {
-      width: 100%; background: #120f0e; color: var(--ink);
-      border: 1px solid var(--gold-dim); border-radius: 10px;
-      padding: 8px 10px; font-family: inherit; font-size: 0.8rem; margin-top: 8px;
+      width: 100%; background: #140e0b; color: #f6eada;
+      border: 1px solid rgba(242, 207, 136, 0.4); border-radius: 10px;
+      padding: 10px; font-family: inherit; font-size: 0.86rem; margin-top: 10px;
     }
 
-    /* Mobile Responsive Stack */
-    @media (max-width: 680px) {
+    @media (max-width: 700px) {
       .book.active { flex-direction: column; max-height: 76dvh; }
-      .page-left { border-right: none; border-bottom: 1px solid var(--paper-border); padding: 16px; flex: 0 0 auto; }
+      .book::before { display: none; }
+      .page-left { border-right: none; border-bottom: 1px solid rgba(110, 82, 54, 0.16); padding: 18px 14px; flex: 0 0 auto; }
       .page-right { padding: 18px 20px; flex: 1; }
-      .chap-title { font-size: 1.25rem; }
-      .story-text { font-size: 1.05rem; line-height: 1.55; }
+      .polaroid-card { transform: rotate(0deg); max-width: 100%; }
+      .chap-title { font-size: 1.28rem; }
+      .story-text { font-size: 1.06rem; line-height: 1.56; }
     }
   </style>
 </head>
 <body>
-  <div class="ambient-glow"></div>
+  <div class="desk-lamp-glow"></div>
   <canvas id="confetti-canvas"></canvas>
 
-  <!-- Optional Background Audio (Upload an mp3 named ost.mp3 in the same folder if you want music) -->
   <audio id="bg-ost" loop preload="auto" playsinline>
     <source src="ost.mp3" type="audio/mpeg">
   </audio>
@@ -394,7 +523,8 @@
     <button class="ost-btn" onclick="toggleAudio()" id="ost-btn">🎵 Play OST</button>
   </div>
 
-  <div class="stage-wrap">
+  <!-- BOOK STAGE (Cover + Pages 1–10) -->
+  <div class="stage-wrap" id="book-stage">
 
     <!-- COVER -->
     <div class="book cover-mode active" id="p0">
@@ -405,21 +535,21 @@
         <span id="cover-candle">🕯️</span>
         <span class="match-hint" id="cover-hint">Tap the candle to light & open the book</span>
       </div>
-      <div style="font-family:'Cormorant Garamond',serif;font-size:1.1rem;color:var(--gold);">For Sreya ❤️</div>
+      <div style="font-family:'Cormorant Garamond',serif;font-size:1.15rem;color:var(--gold-bright);">For Sreya ❤️</div>
     </div>
 
     <!-- PAGE 1 -->
     <div class="book" id="p1">
       <div class="page-left">
-        <div class="game-card">
-          <div class="game-label">Mini-Game • The Lunchbox Thief</div>
-          <div style="font-size:0.78rem;color:var(--ink-muted);">Tap Left/Right to catch 5 snacks!</div>
+        <div class="polaroid-card">
+          <div class="card-heading">The Lunchbox Thief 🍱</div>
+          <div class="card-hint">Tap Left / Right to catch 5 snacks</div>
           <div id="thief-arena" onclick="moveThief(event)">
             <div id="snack-drop">🍱</div>
             <div id="thief-hand">🖐️</div>
           </div>
-          <button class="game-btn" onclick="startThiefGame()">Start Game</button>
-          <div class="game-status" id="g1-status">Score: 0 / 5</div>
+          <button class="action-btn" onclick="startThiefGame()">Start</button>
+          <div class="card-status" id="g1-status">Score: 0 / 5</div>
         </div>
       </div>
       <div class="page-right">
@@ -433,15 +563,15 @@
     <!-- PAGE 2 -->
     <div class="book" id="p2">
       <div class="page-left">
-        <div class="game-card">
-          <div class="game-label">Mini-Game • The Box Sorter</div>
-          <div style="font-size:0.78rem;color:var(--ink-muted);">Which box is for me? Tap carefully!</div>
-          <div style="font-size:2rem;margin:8px 0;" id="sort-snack">🍛</div>
+        <div class="polaroid-card">
+          <div class="card-heading">The Box Sorter 📦</div>
+          <div class="card-hint">Which box is for me? Tap carefully!</div>
+          <div style="font-size:2rem;margin:8px 0;">🍛</div>
           <div class="sort-box-row">
             <div class="sort-box" onclick="sortBox(1)"><strong>Box 1</strong><br>Sreya's Box</div>
             <div class="sort-box" onclick="sortBox(2)"><strong>Box 2</strong><br>Extra Box</div>
           </div>
-          <div class="game-status" id="g2-status"></div>
+          <div class="card-status" id="g2-status"></div>
         </div>
       </div>
       <div class="page-right">
@@ -455,17 +585,17 @@
     <!-- PAGE 3 -->
     <div class="book" id="p3">
       <div class="page-left">
-        <div class="game-card">
-          <div class="game-label">Mini-Game • The Harmony Scale</div>
-          <div style="font-size:0.78rem;color:var(--ink-muted);">Hold Steady to centre Chaos & Calm.</div>
+        <div class="polaroid-card">
+          <div class="card-heading">The Harmony Scale ⚖️</div>
+          <div class="card-hint">Hold Steady to balance Chaos & Calm</div>
           <div class="balance-track">
             <div class="balance-needle" id="bal-needle"></div>
           </div>
-          <div style="display:flex;justify-content:space-between;font-size:0.7rem;color:var(--ink-muted);">
+          <div style="display:flex;justify-content:space-between;font-size:0.7rem;color:#6e5742;">
             <span>⚡ Chaos</span><span>🌊 Calm</span>
           </div>
-          <button class="game-btn" onmousedown="holdBalance(true)" onmouseup="holdBalance(false)" ontouchstart="holdBalance(true)" ontouchend="holdBalance(false)">Hold to Steady</button>
-          <div class="game-status" id="g3-status"></div>
+          <button class="action-btn" onmousedown="holdBalance(true)" onmouseup="holdBalance(false)" ontouchstart="holdBalance(true)" ontouchend="holdBalance(false)">Hold to Steady</button>
+          <div class="card-status" id="g3-status"></div>
         </div>
       </div>
       <div class="page-right">
@@ -479,16 +609,16 @@
     <!-- PAGE 4 -->
     <div class="book" id="p4">
       <div class="page-left">
-        <div class="game-card">
-          <div class="game-label">Mini-Game • Light in the Darkness</div>
-          <div style="font-size:0.78rem;color:var(--ink-muted);">Tap all 4 sparks to clear the sky.</div>
+        <div class="polaroid-card">
+          <div class="card-heading">Light in the Darkness ✨</div>
+          <div class="card-hint">Tap all 4 sparks to clear the sky</div>
           <div class="spark-grid">
             <div class="spark-tile" onclick="lightSpark(this, 'I’m here')">☁️ Tap</div>
             <div class="spark-tile" onclick="lightSpark(this, 'Not alone')">☁️ Tap</div>
             <div class="spark-tile" onclick="lightSpark(this, 'Beside you')">☁️ Tap</div>
             <div class="spark-tile" onclick="lightSpark(this, 'Rest easy')">☁️ Tap</div>
           </div>
-          <div class="game-status" id="g4-status"></div>
+          <div class="card-status" id="g4-status"></div>
         </div>
       </div>
       <div class="page-right">
@@ -502,16 +632,16 @@
     <!-- PAGE 5 -->
     <div class="book" id="p5">
       <div class="page-left">
-        <div class="game-card">
-          <div class="game-label">Mini-Game • The Unbroken Thread</div>
-          <div style="font-size:0.78rem;color:var(--ink-muted);">Tap the years in order to connect us.</div>
+        <div class="polaroid-card">
+          <div class="card-heading">The Unbroken Thread 🧵</div>
+          <div class="card-hint">Tap the years in order to connect us</div>
           <div class="node-row">
             <button class="year-node" onclick="connectNode(this, 1)">2016</button>
             <button class="year-node" onclick="connectNode(this, 2)">2021</button>
             <button class="year-node" onclick="connectNode(this, 3)">2024</button>
             <button class="year-node" onclick="connectNode(this, 4)">2026</button>
           </div>
-          <div class="game-status" id="g5-status"></div>
+          <div class="card-status" id="g5-status"></div>
         </div>
       </div>
       <div class="page-right">
@@ -525,12 +655,12 @@
     <!-- PAGE 6 -->
     <div class="book" id="p6">
       <div class="page-left">
-        <div class="game-card">
-          <div class="game-label">Mini-Game • Streetlamp Reunion</div>
-          <div style="font-size:0.78rem;color:var(--ink-muted);">Slide the dimmer to brighten the night.</div>
-          <div id="lamp-glow" style="font-size:3rem;margin:10px 0;filter:brightness(0.3);transition:0.2s;">🏮</div>
-          <input type="range" min="1" max="100" value="15" style="width:100%;accent-color:#d6b26f;" oninput="adjustLamp(this.value)">
-          <div class="game-status" id="g6-status"></div>
+        <div class="polaroid-card">
+          <div class="card-heading">Streetlamp Reunion 💡</div>
+          <div class="card-hint">Slide the dimmer to brighten the night</div>
+          <div id="lamp-glow" style="font-size:3rem;margin:10px 0;filter:brightness(0.35);transition:0.2s;">🏮</div>
+          <input type="range" min="1" max="100" value="15" style="width:100%;accent-color:#8f5c28;" oninput="adjustLamp(this.value)">
+          <div class="card-status" id="g6-status"></div>
         </div>
       </div>
       <div class="page-right">
@@ -544,15 +674,15 @@
     <!-- PAGE 7 -->
     <div class="book" id="p7">
       <div class="page-left">
-        <div class="game-card">
-          <div class="game-label">Mini-Game • Pouring Warmth</div>
-          <div style="font-size:0.78rem;color:var(--ink-muted);">Tap to fill your mug with warmth.</div>
-          <div style="font-size:3rem;margin:8px 0;" id="mug-icon">☕</div>
-          <div style="width:100%;height:8px;background:#2b2420;border-radius:6px;overflow:hidden;">
-            <div id="warmth-fill" style="width:0%;height:100%;background:var(--gold);transition:0.25s;"></div>
+        <div class="polaroid-card">
+          <div class="card-heading">Pouring Warmth ☕</div>
+          <div class="card-hint">Tap to fill your mug with warmth</div>
+          <div style="font-size:2.9rem;margin:6px 0;">☕</div>
+          <div style="width:100%;height:8px;background:#dfd1b8;border-radius:6px;overflow:hidden;">
+            <div id="warmth-fill" style="width:0%;height:100%;background:#8f5c28;transition:0.25s;"></div>
           </div>
-          <button class="game-btn" onclick="pourWarmth()">Pour Warmth</button>
-          <div class="game-status" id="g7-status"></div>
+          <button class="action-btn" onclick="pourWarmth()">Pour Warmth</button>
+          <div class="card-status" id="g7-status"></div>
         </div>
       </div>
       <div class="page-right">
@@ -566,14 +696,14 @@
     <!-- PAGE 8 -->
     <div class="book" id="p8">
       <div class="page-left">
-        <div class="game-card">
-          <div class="game-label">Mini-Game • Scratch Keepsake</div>
-          <div style="font-size:0.78rem;color:var(--ink-muted);">Rub the film strip to reveal the note.</div>
-          <div style="position:relative;width:230px;height:110px;margin:8px auto 0;border-radius:10px;background:#28201d;display:flex;align-items:center;justify-content:center;padding:10px;border:1px solid var(--gold-dim);">
-            <span style="font-family:'Caveat',cursive;font-size:1.25rem;color:#f4d89e;">"1 of 1 — completely irreplaceable, Sreya."</span>
-            <canvas id="scratch-pad" width="230" height="110" style="position:absolute;inset:0;"></canvas>
+        <div class="polaroid-card">
+          <div class="card-heading">Keepsake Note 🎞️</div>
+          <div class="card-hint">Rub the film strip to reveal</div>
+          <div style="position:relative;width:230px;height:105px;margin:6px auto 0;border-radius:8px;background:#f0e4cd;display:flex;align-items:center;justify-content:center;padding:10px;border:1px solid #cbb695;">
+            <span style="font-family:'Caveat',cursive;font-size:1.25rem;color:#4e3422;">"1 of 1 — completely irreplaceable, Sreya."</span>
+            <canvas id="scratch-pad" width="230" height="105" style="position:absolute;inset:0;"></canvas>
           </div>
-          <div class="game-status" id="g8-status"></div>
+          <div class="card-status" id="g8-status"></div>
         </div>
       </div>
       <div class="page-right">
@@ -587,12 +717,12 @@
     <!-- PAGE 9 -->
     <div class="book" id="p9">
       <div class="page-left">
-        <div class="game-card">
-          <div class="game-label">Mini-Game • Tie the Promise</div>
-          <div style="font-size:0.78rem;color:var(--ink-muted);">Tap twice to weave the promise knot.</div>
-          <div style="font-size:3rem;margin:10px 0;" id="ribbon-icon">🎗️</div>
-          <button class="game-btn" onclick="tieRibbon()">Weave the Knot</button>
-          <div class="game-status" id="g9-status"></div>
+        <div class="polaroid-card">
+          <div class="card-heading">Tie the Promise 🎗️</div>
+          <div class="card-hint">Tap twice to weave the promise knot</div>
+          <div style="font-size:3rem;margin:8px 0;" id="ribbon-icon">🎗️</div>
+          <button class="action-btn" onclick="tieRibbon()">Weave the Knot</button>
+          <div class="card-status" id="g9-status"></div>
         </div>
       </div>
       <div class="page-right">
@@ -606,15 +736,15 @@
     <!-- PAGE 10 -->
     <div class="book" id="p10">
       <div class="page-left">
-        <div class="game-card">
-          <div class="game-label">Mini-Game • Constellation Wish</div>
-          <div style="font-size:0.78rem;color:var(--ink-muted);">Tap the stars to light up 10 Years!</div>
+        <div class="polaroid-card">
+          <div class="card-heading">Constellation Wish 🌌</div>
+          <div class="card-hint">Tap the stars to light up 10 Years!</div>
           <div class="spark-grid" style="grid-template-columns:repeat(3,1fr);">
             <button class="spark-tile" onclick="lightStar(this)">☆</button>
             <button class="spark-tile" onclick="lightStar(this)">☆</button>
             <button class="spark-tile" onclick="lightStar(this)">☆</button>
           </div>
-          <div class="game-status" id="g10-status"></div>
+          <div class="card-status" id="g10-status"></div>
         </div>
       </div>
       <div class="page-right">
@@ -625,42 +755,44 @@
       </div>
     </div>
 
-    <!-- FINAL PAGE -->
-    <div class="book" id="p11">
-      <div class="page-left">
-        <div class="game-card">
-          <div class="game-label">Final Wish • For Jaan</div>
-          <div id="final-flame" onclick="blowFinalCandle()">🕯️</div>
-          <div style="font-size:0.78rem;color:var(--ink-muted);margin-top:4px;">Tap the flame to make a wish</div>
-          <div id="capsule-area" style="display:none;">
-            <textarea id="wish-text" class="capsule-input" rows="2" placeholder="Lock a 2027 wish for safekeeping..."></textarea>
-            <button class="game-btn" style="width:100%;" onclick="sendWish()">Send Wish to Me 💌</button>
-          </div>
-          <div class="game-status" id="g11-status"></div>
-        </div>
-      </div>
-      <div class="page-right">
-        <div class="chap-num">Final Page</div>
-        <h2 class="chap-title">Happy Birthday, Jaan ❤️</h2>
-        <p class="story-text-plain">Happiest Birthday, Jaan. If you’ve made it all the way to the end of this little book, I just hope it made you smile—even a little—thinking about how far we’ve come since that random day in 6th grade when I shamelessly stole your lunch. It honestly feels unreal that ten years have passed since then, and yet somehow, everything that mattered back then still matters even more today. You have been the calmest, kindest, most steady presence in my life, even during the years when I was too loud, too distracted, or too clueless to say it out loud.</p>
-        <p class="story-text-plain">And I still haven’t forgotten what you said when I asked which drama reminded you of me—<em><strong>The First Frost</strong></em>, and <strong>Sang Yan</strong>. I don’t think you realised how much that meant, because if showing up quietly, patiently, and steadily makes me your Sang Yan, then I’ll gladly be that for you for the rest of our lives.</p>
-        <p class="story-text-plain">As you step into this new year, my only wish for you is that life gives you back even a fraction of the warmth, patience, and quiet love you’ve always given everyone around you. I hope this year brings you gentler mornings, genuine laughter, peace on the heavy days, and every single good thing your heart has been waiting for. You deserve to be cared for, celebrated, and cherished—not just today, on your birthday, but on every ordinary day after it.</p>
-        <p class="story-text-plain">And I want you to know this with zero doubt: <strong>I am not here to leave, Jaan. I am here to stay.</strong> Through the quiet seasons, the heavy days, the silly ones, and everything in between—no matter where life takes us or how busy the world gets, I’m not going anywhere. You’ll always have me right beside you, in your corner, cheering you on, sitting quietly when words aren’t enough, and probably still sneaking a bite of your food whenever I get the chance. Have the warmest, brightest birthday, my favourite person. Here’s to you, Jaan. ❤️</p>
-      </div>
-    </div>
-
     <!-- Navigation -->
     <div class="nav-bar" id="nav-bar" style="display:none;">
       <button class="nav-btn" onclick="changePage(-1)">← Previous</button>
-      <div class="page-indicator" id="page-ind">Page 1 of 11</div>
+      <div class="page-indicator" id="page-ind">Page 1 of 10</div>
       <button class="nav-btn primary" onclick="changePage(1)" id="next-btn">Next →</button>
     </div>
 
   </div>
 
+  <!-- BIRTHDAY PARTY CELEBRATION (Appears AFTER Book Closes) -->
+  <div id="birthday-screen">
+    <div class="bunting">🎊 🎀 ✨ 🎂 ✨ 🎀 🎊</div>
+    <div class="balloons-row"><span>🎈</span><span>🎁</span><span>🥂</span><span>🎈</span></div>
+    <h1 class="bday-hero-title">Happy Birthday, Jaan! 🎉</h1>
+    <div class="bday-sub">The book is closed, and the best chapter starts right here.</div>
+
+    <div class="bday-letter-card">
+      <p>Happiest Birthday, Jaan. If you’ve made it all the way to the end of this little book, I just hope it made you smile—even a little—thinking about how far we’ve come since that random day in 6th grade when I shamelessly stole your lunch. It honestly feels unreal that ten years have passed since then, and yet somehow, everything that mattered back then still matters even more today. You have been the calmest, kindest, most steady presence in my life, even during the years when I was too loud, too distracted, or too clueless to say it out loud.</p>
+      <p>And I still haven’t forgotten what you said when I asked which drama reminded you of me—<em><strong>The First Frost</strong></em>, and <strong>Sang Yan</strong>. I don’t think you realised how much that meant, because if showing up quietly, patiently, and steadily makes me your Sang Yan, then I’ll gladly be that for you for the rest of our lives.</p>
+      <p>As you step into this new year, my only wish for you is that life gives you back even a fraction of the warmth, patience, and quiet love you’ve always given everyone around you. I hope this year brings you gentler mornings, genuine laughter, peace on the heavy days, and every single good thing your heart has been waiting for. You deserve to be cared for, celebrated, and cherished—not just today, on your birthday, but on every ordinary day after it.</p>
+      <p>And I want you to know this with zero doubt: <strong>I am not here to leave, Jaan. I am here to stay.</strong> Through the quiet seasons, the heavy days, the silly ones, and everything in between—no matter where life takes us or how busy the world gets, I’m not going anywhere. You’ll always have me right beside you, in your corner, cheering you on, sitting quietly when words aren’t enough, and probably still sneaking a bite of your food whenever I get the chance. Have the warmest, brightest birthday, my favourite person. Here’s to you, Jaan. ❤️</p>
+    </div>
+
+    <div class="wish-box">
+      <div id="final-flame" onclick="blowFinalCandle()">🕯️</div>
+      <div style="font-size:0.86rem;color:#e6d4b8;margin-top:6px;">Tap the candle to blow it out & make a birthday wish!</div>
+      <div id="capsule-area" style="display:none;">
+        <textarea id="wish-text" class="capsule-input" rows="2" placeholder="Write your 2027 birthday wish here..."></textarea>
+        <button class="action-btn" style="width:100%;padding:11px;margin-top:10px;" onclick="sendWish()">Send Wish to Me 💌</button>
+      </div>
+      <div id="bday-status" style="font-family:'Caveat',cursive;font-size:1.5rem;color:#f5d593;margin-top:10px;"></div>
+    </div>
+
+    <button class="nav-btn" style="margin-top:24px;" onclick="reopenBook()">📖 Read the Book Again</button>
+  </div>
+
   <script>
     let current = 0;
-    const totalPages = 11;
     const ost = document.getElementById('bg-ost');
 
     function toggleAudio() {
@@ -675,27 +807,54 @@
     }
 
     function showPage(n) {
-      document.querySelectorAll('.book').forEach(b => b.classList.remove('active'));
+      document.querySelectorAll('.book').forEach(b => {
+        b.classList.remove('active', 'closing-anim');
+      });
       document.getElementById('p' + n).classList.add('active');
       document.getElementById('nav-bar').style.display = n === 0 ? 'none' : 'flex';
-      document.getElementById('page-ind').innerText = n === 11 ? 'Final Page' : `Page ${n} of 10`;
-      document.getElementById('next-btn').style.visibility = n === 11 ? 'hidden' : 'visible';
+      document.getElementById('page-ind').innerText = `Page ${n} of 10`;
+      document.getElementById('next-btn').innerText = n === 10 ? 'Close Book 🎉' : 'Next →';
       if (n === 8) initScratch();
     }
 
     function changePage(dir) {
+      if (current === 10 && dir === 1) {
+        closeBookAndCelebrate();
+        return;
+      }
       const next = current + dir;
-      if (next >= 0 && next <= totalPages) {
+      if (next >= 0 && next <= 10) {
         current = next;
         showPage(current);
       }
+    }
+
+    function closeBookAndCelebrate() {
+      const p10 = document.getElementById('p10');
+      p10.classList.add('closing-anim');
+      document.getElementById('nav-bar').style.display = 'none';
+      setTimeout(() => {
+        document.getElementById('book-stage').style.display = 'none';
+        document.body.classList.add('party-mode');
+        document.getElementById('birthday-screen').classList.add('active');
+        launchConfetti();
+        setTimeout(launchConfetti, 900);
+      }, 850);
+    }
+
+    function reopenBook() {
+      document.body.classList.remove('party-mode');
+      document.getElementById('birthday-screen').classList.remove('active');
+      document.getElementById('book-stage').style.display = 'flex';
+      current = 1;
+      showPage(1);
     }
 
     function lightCover() {
       document.getElementById('cover-candle').innerText = '✨🕯️✨';
       document.getElementById('cover-hint').innerText = 'Opening your story...';
       ost.play().catch(() => {});
-      setTimeout(() => { current = 1; showPage(1); }, 600);
+      setTimeout(() => { current = 1; showPage(1); }, 550);
     }
 
     // Page 1: Lunchbox Thief
@@ -715,13 +874,13 @@
         const dropLeft = Math.floor(Math.random() * 68) + 12;
         drop.innerText = snacks[score1 % snacks.length];
         drop.style.left = dropLeft + '%';
-        drop.style.top = '95px';
+        drop.style.top = '88px';
         setTimeout(() => {
           score1++;
           drop.style.top = '-30px';
           if (score1 >= 5) {
             clearInterval(thiefInt);
-            document.getElementById('g1-status').innerText = 'Unlocked: Unapologetic Thief 😂';
+            document.getElementById('g1-status').innerText = 'Unapologetic Thief 😂';
           } else {
             document.getElementById('g1-status').innerText = `Score: ${score1} / 5`;
           }
@@ -731,12 +890,8 @@
 
     // Page 2: Box Sorter
     function sortBox(box) {
-      const s = document.getElementById('g2-status');
-      if (box === 1) {
-        s.innerText = "Sreya's OCD: Keep out! 🚫";
-      } else {
-        s.innerText = "This one's brought out of love. ❤️";
-      }
+      document.getElementById('g2-status').innerText =
+        box === 1 ? "Sreya's OCD: Keep out! 🚫" : "Brought out of love. ❤️";
     }
 
     // Page 3: Balance Scale
@@ -762,9 +917,7 @@
         el.classList.add('lit');
         el.innerText = '✨ ' + text;
         sparksLit++;
-        if (sparksLit === 4) {
-          document.getElementById('g4-status').innerText = 'The sky is clear. Always here. 🌌';
-        }
+        if (sparksLit === 4) document.getElementById('g4-status').innerText = 'The sky is clear. Always here. 🌌';
       }
     }
 
@@ -774,15 +927,13 @@
       if (num === nextNode) {
         el.classList.add('connected');
         nextNode++;
-        if (nextNode > 4) {
-          document.getElementById('g5-status').innerText = 'The thread never snapped. 🧵';
-        }
+        if (nextNode > 4) document.getElementById('g5-status').innerText = 'The thread never snapped. 🧵';
       }
     }
 
     // Page 6: Lamp Dimmer
     function adjustLamp(v) {
-      document.getElementById('lamp-glow').style.filter = `brightness(${0.3 + v/100})`;
+      document.getElementById('lamp-glow').style.filter = `brightness(${0.35 + v/100})`;
       if (v > 80) document.getElementById('g6-status').innerText = 'Right back beside you. 💡';
     }
 
@@ -800,11 +951,11 @@
       if (!c) return;
       const ctx = c.getContext('2d');
       ctx.globalCompositeOperation = 'source-over';
-      ctx.fillStyle = '#5c4f42';
+      ctx.fillStyle = '#8b7355';
       ctx.fillRect(0, 0, c.width, c.height);
-      ctx.fillStyle = '#e8dfd1';
+      ctx.fillStyle = '#fff5e2';
       ctx.font = '600 13px Plus Jakarta Sans';
-      ctx.fillText('Scratch to reveal ✨', 58, 60);
+      ctx.fillText('Scratch to reveal ✨', 58, 58);
       let count = 0;
       c.onpointermove = (e) => {
         const r = c.getBoundingClientRect();
@@ -813,7 +964,7 @@
         ctx.arc(e.clientX - r.left, e.clientY - r.top, 20, 0, Math.PI * 2);
         ctx.fill();
         count++;
-        if (count > 22) {
+        if (count > 20) {
           c.style.opacity = '0';
           c.style.pointerEvents = 'none';
           document.getElementById('g8-status').innerText = 'Irreplaceable. ❤️';
@@ -839,24 +990,22 @@
         el.classList.add('lit');
         el.innerText = '★';
         starCount++;
-        if (starCount === 3) {
-          document.getElementById('g10-status').innerText = 'To our next 10 years! 🌌';
-        }
+        if (starCount === 3) document.getElementById('g10-status').innerText = 'Ready to close the book! 🎉';
       }
     }
 
-    // Final Page Confetti
+    // Celebration Confetti
     function launchConfetti() {
       const c = document.getElementById('confetti-canvas');
       const ctx = c.getContext('2d');
       c.width = window.innerWidth; c.height = window.innerHeight;
-      const colors = ['#d6b26f', '#f4d89e', '#9f4a54', '#e8dfd1', '#7aa2d4'];
-      const parts = Array.from({length: 85}, (_, i) => ({
+      const colors = ['#f2cf88', '#e67e8b', '#7aa2d4', '#fff2d6', '#c99a4e'];
+      const parts = Array.from({length: 95}, (_, i) => ({
         x: i % 2 === 0 ? 15 : c.width - 15,
-        y: c.height * 0.7,
-        vx: (i % 2 === 0 ? 1 : -1) * (Math.random() * 10 + 4),
-        vy: -(Math.random() * 13 + 7),
-        s: Math.random() * 7 + 4,
+        y: c.height * 0.72,
+        vx: (i % 2 === 0 ? 1 : -1) * (Math.random() * 11 + 4),
+        vy: -(Math.random() * 14 + 7),
+        s: Math.random() * 8 + 4,
         col: colors[i % colors.length]
       }));
       let f = 0;
@@ -864,11 +1013,11 @@
         f++;
         ctx.clearRect(0, 0, c.width, c.height);
         parts.forEach(p => {
-          p.x += p.vx; p.y += p.vy; p.vy += 0.32;
+          p.x += p.vx; p.y += p.vy; p.vy += 0.3;
           ctx.fillStyle = p.col;
           ctx.fillRect(p.x, p.y, p.s, p.s * 0.7);
         });
-        if (f < 150) requestAnimationFrame(tick);
+        if (f < 160) requestAnimationFrame(tick);
         else ctx.clearRect(0, 0, c.width, c.height);
       }
       tick();
@@ -878,7 +1027,7 @@
       document.getElementById('final-flame').innerText = '🎉🎂🎉';
       document.getElementById('final-flame').style.animation = 'none';
       document.getElementById('capsule-area').style.display = 'block';
-      document.getElementById('g11-status').innerText = 'Happiest Birthday, Jaan! ❤️';
+      document.getElementById('bday-status').innerText = 'Make it the best year yet, Jaan! ❤️';
       launchConfetti();
     }
 
