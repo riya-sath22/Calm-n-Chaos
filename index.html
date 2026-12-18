@@ -317,6 +317,32 @@
       text-align: center;
       border-right: 1px solid rgba(110, 82, 54, 0.16);
     }
+
+    /* Pressed Flowers on Every Left Page */
+    .page-left::before {
+      content: "🥀";
+      position: absolute;
+      bottom: 14px;
+      left: 16px;
+      font-size: 2.3rem;
+      opacity: 0.72;
+      transform: rotate(-18deg);
+      filter: drop-shadow(0 3px 6px rgba(42, 26, 14, 0.25)) saturate(0.85);
+      pointer-events: none;
+      z-index: 1;
+    }
+    .page-left::after {
+      content: "🌿";
+      position: absolute;
+      top: 14px;
+      right: 16px;
+      font-size: 2rem;
+      opacity: 0.65;
+      transform: rotate(28deg);
+      filter: drop-shadow(0 3px 5px rgba(42, 26, 14, 0.2)) sepia(0.35);
+      pointer-events: none;
+      z-index: 1;
+    }
     .page-right { justify-content: flex-start; }
 
     .chap-num {
@@ -371,6 +397,7 @@
       transform: rotate(-1.5deg);
       position: relative;
       text-align: center;
+      z-index: 2;
     }
     .polaroid-card::before {
       content: "";
@@ -577,6 +604,8 @@
       .book.active { flex-direction: column; max-height: 76dvh; }
       .book::before { display: none; }
       .page-left { border-right: none; border-bottom: 1px solid rgba(110, 82, 54, 0.16); padding: 18px 14px; flex: 0 0 auto; }
+      .page-left::before { font-size: 1.7rem; bottom: 8px; left: 10px; }
+      .page-left::after { font-size: 1.5rem; top: 8px; right: 10px; }
       .page-right { padding: 18px 20px; flex: 1; }
       .polaroid-card { transform: rotate(0deg); max-width: 100%; }
       .chap-title { font-size: 1.18rem; }
@@ -746,7 +775,7 @@
         <div class="chap-num">Page 06</div>
         <h2 class="chap-title">Finding Our Way Back</h2>
         <div class="chap-year">2026</div>
-        <p class="story-text">After four years of college and living in different worlds, life finally brought us right back to each other in 2026. The moment we reconnected, it felt like no time had passed at all. Words felt too small for everything we had missed—I just knew I needed to be there, sitting right beside you.</p>
+        <p class="story-text">After six years of college and living in different worlds, life finally brought us right back to each other in 2026. The moment we reconnected, it felt like no time had passed at all. Words felt too small for everything we had missed—I just knew I needed to be there, sitting right beside you.</p>
       </div>
     </div>
 
