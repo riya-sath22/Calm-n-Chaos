@@ -23,7 +23,6 @@
   <style>
     :root {
       --parchment: #f4ebd8;
-      --parchment-shade: #e8d9bc;
       --ink: #2b211a;
       --ink-soft: #5c4a3c;
       --gold: #c99a4e;
@@ -36,12 +35,10 @@
       font-family: 'Plus Jakarta Sans', sans-serif;
       color: var(--ink);
       min-height: 100dvh;
-      /* Layered Pinterest Dark-Wood Desk + Warm Amber Lamp + Subtle Bokeh */
       background-color: #241710;
       background-image:
-        radial-gradient(circle at 86% 14%, rgba(255, 208, 128, 0.38) 0%, rgba(196, 128, 54, 0.18) 22%, transparent 50%),
-        radial-gradient(circle at 12% 18%, rgba(255, 214, 150, 0.14) 0%, transparent 25%),
-        radial-gradient(circle at 22% 85%, rgba(168, 86, 62, 0.18) 0%, transparent 45%),
+        radial-gradient(circle at 86% 14%, rgba(255, 208, 128, 0.36) 0%, rgba(196, 128, 54, 0.16) 24%, transparent 52%),
+        radial-gradient(circle at 18% 84%, rgba(168, 86, 62, 0.18) 0%, transparent 45%),
         repeating-linear-gradient(92deg, rgba(255, 232, 198, 0.025) 0px, rgba(255, 232, 198, 0.025) 1px, transparent 1px, transparent 18px),
         repeating-linear-gradient(2deg, rgba(0, 0, 0, 0.14) 0px, rgba(0, 0, 0, 0.14) 2px, transparent 2px, transparent 28px),
         linear-gradient(145deg, #3c281c 0%, #261811 52%, #180f0a 100%);
@@ -64,7 +61,56 @@
         linear-gradient(160deg, #2d1a19 0%, #1a1112 60%, #110b0c 100%);
     }
 
-    /* Warm Ambient Desk Lamp & Fairy Lights */
+    /* Live Animated Ambient Canvas */
+    #ambient-bg {
+      position: fixed;
+      inset: 0;
+      width: 100vw;
+      height: 100dvh;
+      pointer-events: none;
+      z-index: 1;
+    }
+
+    /* Subtle Vintage Film Grain Texture */
+    .film-grain {
+      position: fixed;
+      inset: 0;
+      pointer-events: none;
+      z-index: 2;
+      opacity: 0.055;
+      background-image: url("data:image/svg+xml,%3Csvg viewBox='0 0 200 200' xmlns='http://www.w3.org/2000/svg'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.85' numOctaves='3' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)'/%3E%3C/svg%3E");
+    }
+
+    /* Hanging String Fairy Lights */
+    .string-lights {
+      position: fixed;
+      top: 0; left: 0; right: 0;
+      height: 46px;
+      display: flex;
+      justify-content: space-around;
+      align-items: flex-end;
+      pointer-events: none;
+      z-index: 3;
+      border-bottom: 1px solid rgba(255, 214, 140, 0.14);
+      border-radius: 0 0 50% 50% / 0 0 24px 24px;
+    }
+    .string-lights span {
+      width: 8px;
+      height: 8px;
+      border-radius: 50%;
+      background: #ffe2a3;
+      box-shadow: 0 0 12px 4px rgba(255, 200, 110, 0.65), 0 0 26px 8px rgba(255, 175, 80, 0.25);
+      margin-bottom: -4px;
+      animation: twinkle 3.2s ease-in-out infinite alternate;
+    }
+    .string-lights span:nth-child(even) { animation-delay: 1.4s; animation-duration: 2.6s; }
+    .string-lights span:nth-child(3n) { animation-delay: 0.7s; animation-duration: 3.8s; }
+    @keyframes twinkle {
+      from { opacity: 0.45; transform: scale(0.85); }
+      to { opacity: 1; transform: scale(1.15); }
+    }
+
+    /* Warm Breathing Desk Lamp Glow */
     .desk-lamp-glow {
       position: fixed;
       top: -90px; right: -70px;
@@ -74,18 +120,6 @@
       pointer-events: none;
       z-index: 0;
       animation: lampPulse 5s ease-in-out infinite alternate;
-    }
-    .fairy-bokeh {
-      position: fixed;
-      inset: 0;
-      pointer-events: none;
-      z-index: 1;
-      background-image:
-        radial-gradient(4px 4px at 14% 24%, rgba(255, 224, 150, 0.45), transparent),
-        radial-gradient(5px 5px at 28% 12%, rgba(255, 210, 125, 0.35), transparent),
-        radial-gradient(4px 4px at 72% 88%, rgba(255, 218, 140, 0.38), transparent),
-        radial-gradient(6px 6px at 88% 76%, rgba(255, 200, 115, 0.28), transparent),
-        radial-gradient(3px 3px at 45% 92%, rgba(255, 226, 165, 0.35), transparent);
     }
     @keyframes lampPulse {
       from { opacity: 0.72; transform: scale(0.96); }
@@ -523,8 +557,12 @@
   </style>
 </head>
 <body>
+  <div class="string-lights">
+    <span></span><span></span><span></span><span></span><span></span><span></span><span></span>
+  </div>
+  <canvas id="ambient-bg"></canvas>
+  <div class="film-grain"></div>
   <div class="desk-lamp-glow"></div>
-  <div class="fairy-bokeh"></div>
   <canvas id="confetti-canvas"></canvas>
 
   <audio id="bg-ost" loop preload="auto" playsinline>
@@ -723,7 +761,7 @@
         <div class="chap-num">Page 08</div>
         <h2 class="chap-title">Why You Are Irreplaceable</h2>
         <div class="chap-year">One of One</div>
-        <p class="story-text">It took me years of growing up to finally deserve what you gave me effortlessly back in 6th grade. Somewhere between realising your worth in 12th and being right back beside you in 2026, everything changed in me. I stopped being the careless girl in the crowd and fell completely, deeply for you. Today, I’m not just your friend—I’m completely devoted to you, grateful for every second I get to take care of you the way you once took care of me.</p>
+        <p class="story-text">It took me years of growing up to finally deserve what you gave me effortlessly back in 6th grade. Somewhere between realising your worth in 12th and being right back beside you in 2026, everything changed in me. I stopped being the careless girl in the crowd and became completely grateful for every second I get to take care of you the way you once took care of me.</p>
       </div>
     </div>
 
@@ -1048,6 +1086,55 @@
       const msg = encodeURIComponent('2027 Birthday Wish: ' + (document.getElementById('wish-text').value || 'Happiest Birthday!'));
       window.open(`https://wa.me/916281677359?text=${msg}`, '_blank');
     }
+
+    // Floating Golden Dust Motes & Warm Embers
+    (function initAmbientMotes() {
+      const c = document.getElementById('ambient-bg');
+      if (!c) return;
+      const ctx = c.getContext('2d');
+      let w, h, motes = [];
+
+      function resize() {
+        w = c.width = window.innerWidth;
+        h = c.height = window.innerHeight;
+      }
+      resize();
+      window.addEventListener('resize', resize);
+
+      for (let i = 0; i < 42; i++) {
+        motes.push({
+          x: Math.random() * w,
+          y: Math.random() * h,
+          r: Math.random() * 2.2 + 0.6,
+          vx: (Math.random() - 0.5) * 0.22,
+          vy: -(Math.random() * 0.35 + 0.1),
+          a: Math.random() * 0.55 + 0.2,
+          phase: Math.random() * Math.PI * 2
+        });
+      }
+
+      function animate() {
+        ctx.clearRect(0, 0, w, h);
+        motes.forEach(m => {
+          m.phase += 0.015;
+          m.x += m.vx + Math.sin(m.phase) * 0.15;
+          m.y += m.vy;
+          if (m.y < -10) { m.y = h + 10; m.x = Math.random() * w; }
+          if (m.x < -10) m.x = w + 10;
+          if (m.x > w + 10) m.x = -10;
+
+          const glow = ctx.createRadialGradient(m.x, m.y, 0, m.x, m.y, m.r * 3.5);
+          glow.addColorStop(0, `rgba(255, 224, 155, ${m.a})`);
+          glow.addColorStop(1, 'rgba(255, 195, 110, 0)');
+          ctx.fillStyle = glow;
+          ctx.beginPath();
+          ctx.arc(m.x, m.y, m.r * 3.5, 0, Math.PI * 2);
+          ctx.fill();
+        });
+        requestAnimationFrame(animate);
+      }
+      animate();
+    })();
   </script>
 </body>
 </html>
