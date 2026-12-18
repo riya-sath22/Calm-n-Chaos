@@ -318,31 +318,52 @@
       border-right: 1px solid rgba(110, 82, 54, 0.16);
     }
 
-    /* Pressed Flowers on Every Left Page */
+    /* Cute Small Cats, Red Flowers & Hearts on Every Left Page */
     .page-left::before {
-      content: "🥀";
+      content: "🐱 🌹";
       position: absolute;
-      bottom: 14px;
-      left: 16px;
-      font-size: 2.3rem;
-      opacity: 0.72;
-      transform: rotate(-18deg);
-      filter: drop-shadow(0 3px 6px rgba(42, 26, 14, 0.25)) saturate(0.85);
+      bottom: 12px;
+      left: 14px;
+      font-size: 1.55rem;
+      letter-spacing: 2px;
+      opacity: 0.9;
+      transform: rotate(-8deg);
+      filter: drop-shadow(0 2px 4px rgba(42, 26, 14, 0.2));
       pointer-events: none;
       z-index: 1;
     }
     .page-left::after {
-      content: "🌿";
+      content: "❤️ 🌹";
       position: absolute;
-      top: 14px;
-      right: 16px;
-      font-size: 2rem;
-      opacity: 0.65;
-      transform: rotate(28deg);
-      filter: drop-shadow(0 3px 5px rgba(42, 26, 14, 0.2)) sepia(0.35);
+      top: 12px;
+      right: 14px;
+      font-size: 1.35rem;
+      letter-spacing: 2px;
+      opacity: 0.88;
+      transform: rotate(10deg);
+      filter: drop-shadow(0 2px 4px rgba(42, 26, 14, 0.2));
       pointer-events: none;
       z-index: 1;
     }
+    .left-doodles {
+      position: absolute;
+      inset: 0;
+      pointer-events: none;
+      z-index: 1;
+      font-size: 1.15rem;
+      opacity: 0.8;
+    }
+    .left-doodles .d-top-left {
+      position: absolute;
+      top: 14px; left: 16px;
+      transform: rotate(-12deg);
+    }
+    .left-doodles .d-bot-right {
+      position: absolute;
+      bottom: 14px; right: 16px;
+      transform: rotate(12deg);
+    }
+
     .page-right { justify-content: flex-start; }
 
     .chap-num {
@@ -604,8 +625,9 @@
       .book.active { flex-direction: column; max-height: 76dvh; }
       .book::before { display: none; }
       .page-left { border-right: none; border-bottom: 1px solid rgba(110, 82, 54, 0.16); padding: 18px 14px; flex: 0 0 auto; }
-      .page-left::before { font-size: 1.7rem; bottom: 8px; left: 10px; }
-      .page-left::after { font-size: 1.5rem; top: 8px; right: 10px; }
+      .page-left::before { font-size: 1.25rem; bottom: 6px; left: 8px; }
+      .page-left::after { font-size: 1.15rem; top: 6px; right: 8px; }
+      .left-doodles { font-size: 0.95rem; }
       .page-right { padding: 18px 20px; flex: 1; }
       .polaroid-card { transform: rotate(0deg); max-width: 100%; }
       .chap-title { font-size: 1.18rem; }
@@ -649,6 +671,7 @@
     <!-- PAGE 1 -->
     <div class="book" id="p1">
       <div class="page-left">
+        <div class="left-doodles"><span class="d-top-left">❤️</span><span class="d-bot-right">🐾 💕</span></div>
         <div class="polaroid-card">
           <div class="card-heading">The Lunchbox Thief 🍱</div>
           <div class="card-hint">Tap Left / Right to catch 5 snacks</div>
@@ -671,6 +694,7 @@
     <!-- PAGE 2 -->
     <div class="book" id="p2">
       <div class="page-left">
+        <div class="left-doodles"><span class="d-top-left">🐾</span><span class="d-bot-right">❤️ 🌹</span></div>
         <div class="polaroid-card">
           <div class="card-heading">The Box Sorter 📦</div>
           <div class="card-hint">Which box is for me? Tap carefully!</div>
@@ -693,6 +717,7 @@
     <!-- PAGE 3 -->
     <div class="book" id="p3">
       <div class="page-left">
+        <div class="left-doodles"><span class="d-top-left">💕</span><span class="d-bot-right">🐈 ❤️</span></div>
         <div class="polaroid-card">
           <div class="card-heading">The Harmony Scale ⚖️</div>
           <div class="card-hint">Hold Steady to balance Chaos & Calm</div>
@@ -717,6 +742,7 @@
     <!-- PAGE 4 -->
     <div class="book" id="p4">
       <div class="page-left">
+        <div class="left-doodles"><span class="d-top-left">🌹</span><span class="d-bot-right">🐾 ❤️</span></div>
         <div class="polaroid-card">
           <div class="card-heading">Light in the Darkness ✨</div>
           <div class="card-hint">Tap all 4 sparks to clear the sky</div>
@@ -740,6 +766,7 @@
     <!-- PAGE 5 -->
     <div class="book" id="p5">
       <div class="page-left">
+        <div class="left-doodles"><span class="d-top-left">❤️</span><span class="d-bot-right">🐱 💕</span></div>
         <div class="polaroid-card">
           <div class="card-heading">The Unbroken Thread 🧵</div>
           <div class="card-hint">Tap the years in order to connect us</div>
@@ -763,6 +790,7 @@
     <!-- PAGE 6 -->
     <div class="book" id="p6">
       <div class="page-left">
+        <div class="left-doodles"><span class="d-top-left">🐾</span><span class="d-bot-right">🌹 ❤️</span></div>
         <div class="polaroid-card">
           <div class="card-heading">Streetlamp Reunion 💡</div>
           <div class="card-hint">Slide the dimmer to brighten the night</div>
@@ -782,6 +810,7 @@
     <!-- PAGE 7 -->
     <div class="book" id="p7">
       <div class="page-left">
+        <div class="left-doodles"><span class="d-top-left">💕</span><span class="d-bot-right">🐈 🌹</span></div>
         <div class="polaroid-card">
           <div class="card-heading">Pouring Warmth ☕</div>
           <div class="card-hint">Tap to fill your mug with warmth</div>
@@ -804,6 +833,7 @@
     <!-- PAGE 8 -->
     <div class="book" id="p8">
       <div class="page-left">
+        <div class="left-doodles"><span class="d-top-left">🌹</span><span class="d-bot-right">❤️ 🐾</span></div>
         <div class="polaroid-card">
           <div class="card-heading">Keepsake Note 🎞️</div>
           <div class="card-hint">Rub the film strip to reveal</div>
@@ -825,6 +855,7 @@
     <!-- PAGE 9 -->
     <div class="book" id="p9">
       <div class="page-left">
+        <div class="left-doodles"><span class="d-top-left">❤️</span><span class="d-bot-right">🐾 🌹</span></div>
         <div class="polaroid-card">
           <div class="card-heading">Tie the Promise 🎗️</div>
           <div class="card-hint">Tap twice to weave the promise knot</div>
@@ -844,6 +875,7 @@
     <!-- PAGE 10 -->
     <div class="book" id="p10">
       <div class="page-left">
+        <div class="left-doodles"><span class="d-top-left">💕</span><span class="d-bot-right">🐱 ❤️</span></div>
         <div class="polaroid-card">
           <div class="card-heading">Constellation Wish 🌌</div>
           <div class="card-hint">Tap the stars to light up 10 Years!</div>
